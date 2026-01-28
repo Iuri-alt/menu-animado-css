@@ -1,0 +1,128 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #011d49;
+}
+
+/* CONTAINER PRINCIPAL */
+.main{
+  width: 300px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ÁREA DE HOVER */
+.navigation{
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* DOT BASE */
+.dot{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  background: #0f3581;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+
+  /* 🔑 FUNDAMENTAL */
+  transform: translate(-50%, -50%);
+}
+
+/* ÍCONE */
+.dot ion-icon{
+  font-size: 22px;
+  color: #fff;
+}
+
+/* CENTRO */
+.center{
+  background: #011027;
+  z-index: 10;
+}
+
+/* ESTADO INICIAL */
+.dot:not(.center){
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+/* ===== ANIMAÇÕES ===== */
+
+@keyframes popOut {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: translate(
+      calc(-50% + 60px * var(--x)),
+      calc(-50% + 60px * var(--y))
+    ) scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+      calc(-50% + 60px * var(--x)),
+      calc(-50% + 60px * var(--y))
+    ) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: translate(
+      calc(-50% + 60px * var(--x)),
+      calc(-50% + 60px * var(--y))
+    ) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+}
+
+/* ===== CONTROLE POR HOVER ===== */
+
+/* ABRIR */
+.navigation:hover .dot:not(.center){
+  animation: popOut 0.45s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+  animation-delay: calc(var(--d) * 70ms);
+}
+
+/* FECHAR */
+.navigation:not(:hover) .dot:not(.center){
+  animation: popIn 0.45s ease forwards;
+  animation-delay: calc((9-var(--d)) * 50ms);
+}
+
+/* HOVER INDIVIDUAL */
+.dot:not(.center):hover{
+  transform: translate(
+    calc(-50% + 60px * var(--x)),
+    calc(-50% + 60px * var(--y))
+  ) scale(1.25);
+}
